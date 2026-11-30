@@ -46,12 +46,6 @@ Options:
 
 The installer never overwrites a skill you already have unless you pass `--force`.
 
-You can also use the [skills CLI](https://skills.sh), which asks which skills and which agents you want:
-
-```sh
-npx skills@latest add Ligerian-labs/agent-skills
-```
-
 Start a new agent session after installing. A running session keeps the list of skills it started with.
 
 ## Requirements
