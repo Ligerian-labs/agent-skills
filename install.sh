@@ -10,7 +10,7 @@ set -eu
 
 here=$(cd "$(dirname "$0")" && pwd)
 target="$HOME/.claude/skills"
-mode=copy
+mode="copy"
 force=no
 wanted=""
 
@@ -21,7 +21,7 @@ while [ $# -gt 0 ]; do
       target=$2
       shift 2
       ;;
-    --link) mode=link; shift ;;
+    --link) mode="link"; shift ;;
     --force) force=yes; shift ;;
     -h|--help) sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     -*) echo "error: unknown option $1" >&2; exit 2 ;;

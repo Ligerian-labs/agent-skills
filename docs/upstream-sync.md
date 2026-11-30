@@ -30,18 +30,23 @@ A vendored skill is a byte-for-byte copy of the upstream folder at the pinned co
 1. It runs `scripts/sync_upstream.py sync`. For each upstream, the script fetches the head of the followed branch, copies the skills and moves the pin.
 2. It verifies the result with `sync_upstream.py check` and `check_skills.py`.
 3. If nothing changed, it stops.
-4. Otherwise it commits to the branch `chore/sync-upstream` and opens a pull request. If that pull request is already open, it updates it. There is never more than one.
+4. Otherwise `scripts/propose_sync.sh` commits to the branch `chore/sync-upstream` and opens a pull request. If that pull request is already open, it updates it. There is never more than one.
 
 The pull request lists the upstreams that changed, with a link to the upstream commits since the last sync. A maintainer reads the diff and merges.
 
 The job never pushes to `main`. A skill is a set of instructions an agent follows, sometimes with permission to merge code. An upstream change must be read by a person before it ships to everyone who installed this repository.
 
-Two things to know about GitHub:
+## When Actions may not open pull requests
 
-- GitHub pauses scheduled workflows in a public repository after 60 days without activity in it. It sends an email first. Re-enable the workflow from the Actions tab.
-- A pull request opened by the workflow's own token does not start other workflows, so `check` does not run on it. The sync job runs the same checks itself before it opens the pull request.
+GitHub has a setting named **Allow GitHub Actions to create and approve pull requests**, under **Settings > Actions > General**, for an organization and for each repository. It is off by default, and an organization can forbid its repositories from turning it on.
 
-The repository setting **Settings > Actions > General > Allow GitHub Actions to create and approve pull requests** must be on.
+When it is off, the job still pushes the branch. Instead of the pull request it opens an issue titled "Upstream skills changed: open the sync pull request", with the same list of changes and a link that opens the pull request in one click. It keeps that one issue up to date and closes it at the first sync after the merge.
+
+Opening the pull request yourself has one advantage: the `check` workflow runs on it. A pull request created by the workflow's own token starts no other workflow, which is why the sync job runs the same checks itself before it proposes anything.
+
+## Scheduled runs can pause
+
+GitHub pauses scheduled workflows in a public repository after 60 days without activity in it. It sends an email first. Re-enable the workflow from the Actions tab.
 
 ## Run it by hand
 
