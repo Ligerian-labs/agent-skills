@@ -91,7 +91,7 @@ If you want to change a skill itself, fork its author's repository or copy the s
 
 ## The guide
 
-This repository goes with a free guide from Ligerian Labs: the six skills in practice, and the five sentences we use to brief an agent so that it works until the task is done. Ask for it at [ligerianlabs.fr](https://ligerianlabs.fr).
+This repository goes with a free guide from Ligerian Labs: the six skills in practice, and the five sentences we use to brief an agent so that it works until the task is done. It is in French: [get it here](https://ligerianlabs.fr/freemium/guide-skills-prompt/).
 
 ## Credits
 
