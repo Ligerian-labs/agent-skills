@@ -5,7 +5,7 @@ upstream.json names each upstream repository, the commit it is pinned to and
 the skills taken from it. Vendored skills are copied byte for byte: this
 script is the only thing that writes them.
 
-    sync_upstream.py sync      copy each upstream's latest commit and move the pin
+    sync_upstream.py sync      copy the latest upstream skills; move the pin of each upstream that changed
     sync_upstream.py restore   copy each skill again from its pinned commit
     sync_upstream.py check     fail if a vendored skill differs from its pinned commit
 
@@ -158,8 +158,9 @@ def sync(manifest: dict, summary: Path | None) -> int:
     for upstream in manifest["upstreams"]:
         previous = upstream["commit"]
         commit, date, changed = copy_skills(upstream, upstream["branch"])
-        upstream["commit"], upstream["date"] = commit, date
         if changed:
+            # The pin moves only with a skill, so a busy upstream does not propose a change every day.
+            upstream["commit"], upstream["date"] = commit, date
             compare = f"https://github.com/{upstream['repo']}/compare/{previous}...{commit}"
             names = ", ".join(f"`{name}`" for name in changed)
             notes.append(f"- [{upstream['repo']}]({compare}): {names}")
