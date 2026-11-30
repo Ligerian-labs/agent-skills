@@ -13,9 +13,14 @@ Eight skills in this repository come from other repositories. This page explains
   "license": "MIT",
   "license_file": "LICENSE",
   "branch": "main",
-  "commit": "95249b0b49782349740fd9b8c6ce32b4e59e497a",
-  "date": "2026-10-07",
-  "skills": [{ "name": "grilling", "path": "skills/productivity/grilling" }]
+  "commit": "9d775f407fb793553675fbe2c12749c89263825d",
+  "date": "2026-11-30",
+  "skills": [
+    {
+      "name": "grilling",
+      "path": "skills/productivity/grilling"
+    }
+  ]
 }
 ```
 
@@ -27,7 +32,7 @@ A vendored skill is a byte-for-byte copy of the upstream folder at the pinned co
 
 [`sync-upstream.yml`](../.github/workflows/sync-upstream.yml) runs every day at 05:17 UTC, and on demand from the Actions tab.
 
-1. It runs `scripts/sync_upstream.py sync`. For each upstream, the script fetches the head of the followed branch, copies the skills and moves the pin.
+1. It runs `scripts/sync_upstream.py sync`. For each upstream, the script fetches the head of the followed branch and copies the skills. When one of them changed, it moves the pin to that commit. An upstream commit that touches no vendored skill changes nothing here.
 2. It verifies the result with `sync_upstream.py check` and `check_skills.py`.
 3. If nothing changed, it stops.
 4. Otherwise `scripts/propose_sync.sh` commits to the branch `chore/sync-upstream` and opens a pull request. If that pull request is already open, it updates it. There is never more than one.
