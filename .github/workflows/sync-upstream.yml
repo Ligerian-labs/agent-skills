@@ -1,0 +1,67 @@
+name: sync upstream
+
+# Copies the latest version of every vendored skill and opens one pull request
+# with the changes. Nothing reaches main without a review: a skill is an
+# instruction that agents follow.
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BRANCH: chore/sync-upstream
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Copy the latest upstream skills
+        run: python3 scripts/sync_upstream.py sync --summary "$RUNNER_TEMP/changes.md"
+
+      - name: Check the result
+        run: |
+          python3 scripts/sync_upstream.py check
+          python3 scripts/check_skills.py
+
+      - name: Open or update the pull request
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Every vendored skill is up to date." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          {
+            echo "Upstream authors changed skills that this repository vendors."
+            echo
+            cat "$RUNNER_TEMP/changes.md"
+            echo
+            echo "Each link shows the upstream commits since the last sync. Read the diff of every \`SKILL.md\` before you merge: agents follow these files as instructions."
+          } > "$RUNNER_TEMP/body.md"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add -A
+          git commit -m "chore(upstream): sync vendored skills"
+          git push --force origin "$BRANCH"
+
+          if [ -n "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
+            gh pr edit "$BRANCH" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr create --base main --head "$BRANCH" \
+              --title "chore(upstream): sync vendored skills" \
+              --body-file "$RUNNER_TEMP/body.md"
+          fi
+          cat "$RUNNER_TEMP/body.md" >> "$GITHUB_STEP_SUMMARY"
