@@ -25,6 +25,14 @@ They work in Claude Code and Codex, and in any agent that reads `SKILL.md` folde
 | [`babysit-pr`](skills/babysit-pr) | `full-send` | Watches a pull request through CI and review bots and fixes the real findings. |
 | [`leaving-pr-comments`](skills/leaving-pr-comments) | `file-pr`, `babysit-pr` | Formats the comments an agent posts in your name. |
 
+## Bonus skills
+
+Extra skills written by Ligerian Labs, shipped in the same repository:
+
+| Skill | You say | What the agent does | Author |
+| --- | --- | --- | --- |
+| [`fix-skill`](skills/fix-skill) | "fix-skill `<name>`" | Updates the target skill with verified corrections, edge cases, and checklist checks from the current session instead of only fixing the chat. | Ligerian Labs |
+
 ## Install
 
 Clone the repository and run the installer:
@@ -105,4 +113,4 @@ The work here belongs mostly to three people. Go and star their repositories.
 
 ## License
 
-[MIT](LICENSE) for what Ligerian Labs wrote: `self-improving-kb`, the scripts, the workflows and the docs. The vendored skills keep their authors' MIT licenses.
+[MIT](LICENSE) for what Ligerian Labs wrote: `self-improving-kb`, `fix-skill`, the scripts, the workflows and the docs. The vendored skills keep their authors' MIT licenses.
