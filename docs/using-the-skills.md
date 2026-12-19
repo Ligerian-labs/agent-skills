@@ -47,3 +47,9 @@ The agent scans the text for the patterns that mark machine writing: inflated wo
 **Say:** "set up my knowledge base" once. After that it runs by itself at handoff.
 
 See [the KB guide](self-improving-kb.md).
+
+## fix-skill
+
+**Say:** "fix-skill `<skill-name>`" or pass a path to a skill folder after a session where the agent slipped or needed correction.
+
+The agent finds the target skill's canonical `SKILL.md`, distills only the verified corrections, missed edge cases, and trigger gaps from the current session, and applies the smallest edit that stops the mistake from happening again. It respects Anthropic's skill authoring limits, refuses to overwrite vendored upstream skills, and verifies its own edit against a checklist before reporting what changed.
