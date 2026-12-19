@@ -6,8 +6,8 @@
       "license": "MIT",
       "license_file": "LICENSE",
       "branch": "main",
-      "commit": "11e37a74d0a6868c121cd0910ab2b3bd9873b92a",
-      "date": "2026-11-11",
+      "commit": "b4260d887cf22bd26617cdf86847138577d46414",
+      "date": "2026-12-13",
       "skills": [
         {
           "name": "council",
@@ -41,8 +41,8 @@
       "license": "MIT",
       "license_file": "LICENSE",
       "branch": "main",
-      "commit": "9d775f407fb793553675fbe2c12749c89263825d",
-      "date": "2026-11-30",
+      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "date": "2026-12-19",
       "skills": [
         {
           "name": "grilling",
@@ -62,6 +62,21 @@
         {
           "name": "unslop",
           "path": ".agents/skills/unslop"
+        }
+      ]
+    },
+    {
+      "repo": "Ligerian-labs/memoire",
+      "author": "Ligerian Labs",
+      "license": "Apache-2.0",
+      "license_file": "LICENSE",
+      "branch": "main",
+      "commit": "08f7d2dd0fa035669637053337aad1aedfaa49d7",
+      "date": "2026-12-17",
+      "skills": [
+        {
+          "name": "memoire",
+          "path": "skills/memoire"
         }
       ]
     }
