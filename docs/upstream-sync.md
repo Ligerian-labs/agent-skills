@@ -1,6 +1,6 @@
 # Upstream sync
 
-Eight skills in this repository come from other repositories. This page explains how they stay current and how to change the list.
+Vendored skills in this repository come from upstream repositories. This page explains how they stay current and how to change the list.
 
 ## What is pinned
 

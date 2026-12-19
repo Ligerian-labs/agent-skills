@@ -44,12 +44,20 @@ The agent scans the text for the patterns that mark machine writing: inflated wo
 
 ## self-improving-kb
 
-**Say:** "set up my knowledge base" once. After that it runs by itself at handoff.
+**Say:** "set up my knowledge base" once, or run `./setup.sh`. After that it runs by itself at handoff.
 
-See [the KB guide](self-improving-kb.md).
+See [the KB guide](self-improving-kb.md) and [personal setup](personal-setup.md).
 
 ## fix-skill
 
 **Say:** "fix-skill `<skill-name>`" or pass a path to a skill folder after a session where the agent slipped or needed correction.
 
 The agent finds the target skill's canonical `SKILL.md`, distills only the verified corrections, missed edge cases, and trigger gaps from the current session, and applies the smallest edit that stops the mistake from happening again. It respects Anthropic's skill authoring limits, refuses to overwrite vendored upstream skills, and verifies its own edit against a checklist before reporting what changed.
+
+## memoire
+
+**Say:** nothing when `assets/AGENTS.md` triggers are installed, or ask the agent to recall or save a verified finding with `memoire`.
+
+Agents share one memory store of short records with evidence: facts, decisions, procedures, pitfalls and handoffs. Before starting work or making a decision, the agent queries `memoire memory graph query` or `recall`. After verifying something new, it writes it back or confirms an existing record.
+
+Requires the [`memoire` CLI](https://github.com/Ligerian-labs/memoire) and a machine login. Never store secrets or personal data.

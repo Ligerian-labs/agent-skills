@@ -22,3 +22,7 @@ jobs:
         run: |
           ./install.sh --to "$RUNNER_TEMP/skills"
           test "$(ls "$RUNNER_TEMP/skills" | wc -l)" -eq "$(ls skills | wc -l)"
+      - name: Personal setup script passes shellcheck and tests
+        run: |
+          shellcheck setup.sh
+          python3 -B scripts/test_setup.py -v
